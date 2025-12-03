@@ -1,0 +1,42 @@
+Clock: clk
+Sources: wb_clk_i 
+Generated: no
+Virtual: yes
+Propagated: no
+Period: 25.000000
+
+===========================================================================
+report_clock_properties
+============================================================================
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                  25.000000    0.000000 12.500000
+
+===========================================================================
+report_clock_latency
+============================================================================
+Clock clk
+rise -> rise
+    min     max
+4.650000 5.570000 source latency
+6.763992         network latency microwatt_soc_inst.CF_SRAM_1024x32_wb_wrapper/_45_/CLK
+        10.145494 network latency _203835_/CLK
+---------------
+11.413992 15.715495 latency
+        4.301503 skew
+
+fall -> fall
+    min     max
+4.650000 5.570000 source latency
+6.962166         network latency microwatt_soc_inst.CF_SRAM_1024x32_wb_wrapper/_45_/CLK
+        9.775834 network latency _203835_/CLK
+---------------
+11.612165 15.345834 latency
+        3.733668 skew
+
+
+
+===========================================================================
+report_clock_min_period
+============================================================================
+clk period_min = 38.44 fmax = 26.01

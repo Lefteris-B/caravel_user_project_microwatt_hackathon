@@ -1,0 +1,30 @@
+# KLayout DRC script for metal density checking
+# SKY130 requires 15-80% metal density in 700um x 700um windows
+
+report("Metal Density Check")
+
+# Define layers
+met1 = input(68, 20)
+met2 = input(69, 20)
+met3 = input(70, 20)
+met4 = input(71, 20)
+met5 = input(72, 20)
+
+# Tile size for density measurement (700um x 700um for SKY130)
+tile_size = 700.um
+
+# Density limits
+min_density = 0.15  # 15%
+max_density = 0.80  # 80%
+
+# Check each metal layer
+[met1, met2, met3, met4, met5].each_with_index do |metal, idx|
+  layer_name = "MET#{idx + 1}"
+  
+  # Calculate density in tiles
+  metal.sized(0).ongrid(0.001).merged.each do |polygon|
+    area = polygon.area
+    puts "#{layer_name}: Area = #{area}"
+  end
+end
+

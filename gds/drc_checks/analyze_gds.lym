@@ -1,0 +1,60 @@
+import pya
+
+gds_file = ARGV[0] if ARGV.size > 0 else "input.gds"
+
+layout = pya.Layout()
+layout.read(gds_file)
+
+puts ""
+puts "="*60
+puts "GDS Structure Analysis"
+puts "="*60
+
+puts "\nDatabase Unit: #{layout.dbu} µm"
+
+# Top cells
+puts "\nTop Cells:"
+layout.top_cells.each do |cell|
+  puts "  - #{cell.name}"
+  bbox = cell.bbox
+  unless bbox.empty?
+    width = bbox.width * layout.dbu
+    height = bbox.height * layout.dbu
+    puts "    Size: #{width.round(3)} µm × #{height.round(3)} µm"
+  end
+end
+
+# Layers
+puts "\nLayers Present:"
+layer_map = {}
+layout.layer_infos.each do |info|
+  layer = info.layer
+  dtype = info.datatype
+  name = info.name.empty? ? "(unnamed)" : info.name
+  layer_map[[layer, dtype]] = name
+end
+
+# Sort and display
+problematic = []
+layer_map.sort.each do |key, name|
+  layer, dtype = key
+  marker = (layer >= 67 && layer <= 69 && dtype == 10) ? "⚠️ " : "   "
+  puts "#{marker}Layer #{layer.to_s.rjust(3)} / Datatype #{dtype.to_s.rjust(2)} : #{name}"
+  
+  if layer >= 67 && layer <= 69 && dtype == 10
+    problematic << [layer, dtype]
+  end
+end
+
+# Summary
+if problematic.size > 0
+  puts "\n⚠️  Found #{problematic.size} problematic layer(s):"
+  problematic.each do |l, d|
+    puts "   - Layer #{l}/#{d}"
+  end
+  puts "   These should be removed for OpenLane compatibility"
+else
+  puts "\n✅ No problematic layers found"
+end
+
+puts "="*60
